@@ -1,0 +1,2181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOX2AD — Creative Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0B1E3B;
+      --navy: #17345F;
+      --blue: #087BC4;
+      --cyan: #08B7E8;
+      --cyan-soft: #8EEAFF;
+      --ink: #17263D;
+      --muted: #5B6B82;
+      --paper: #F5FAFD;
+      --surface: #FFFFFF;
+      --border: #D6E6F2;
+      --shadow-sm: 0 4px 16px rgba(16, 41, 77, 0.06);
+      --shadow-md: 0 14px 36px rgba(16, 41, 77, 0.12);
+      --shadow-lg: 0 24px 60px rgba(11, 30, 59, 0.22);
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 30, 59, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(142, 234, 255, 0.14);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+    }
+
+    .nav-brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #D7F0FF;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--cyan-soft);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      color: #fff !important;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700 !important;
+      box-shadow: 0 6px 18px rgba(8, 183, 232, 0.3);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(8, 183, 232, 0.42);
+    }
+
+    .menu-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(142, 234, 255, 0.28);
+      color: #fff;
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mobile-menu {
+      display: none;
+      padding: 12px 24px 20px;
+      border-top: 1px solid rgba(142, 234, 255, 0.12);
+      background: rgba(11, 30, 59, 0.96);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mobile-menu a {
+      color: #E3F5FF;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 8px 0;
+    }
+
+    /* Hero */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(132deg, var(--navy-deep) 0%, var(--navy) 52%, var(--blue) 100%);
+      color: #fff;
+      padding: 58px 0 74px;
+      overflow: hidden;
+    }
+
+    .hero-glow-1,
+    .hero-glow-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0.34;
+    }
+
+    .hero-glow-1 {
+      width: 420px;
+      height: 420px;
+      background: var(--cyan);
+      top: -120px;
+      right: -80px;
+    }
+
+    .hero-glow-2 {
+      width: 320px;
+      height: 320px;
+      background: #1C9CE6;
+      bottom: -140px;
+      left: -60px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 8px 16px 8px 8px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(142, 234, 255, 0.24);
+      margin-bottom: 24px;
+    }
+
+    .brand-row img {
+      width: 58px;
+      height: 58px;
+      border-radius: 13px;
+      object-fit: cover;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-meta .tag-sm {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      color: var(--cyan-soft);
+    }
+
+    .brand-meta .sub {
+      font-size: 13px;
+      color: #DFF3FF;
+    }
+
+    h1.hero-title {
+      font-size: clamp(46px, 8vw, 86px);
+      font-weight: 900;
+      letter-spacing: -0.055em;
+      line-height: 0.96;
+      margin: 0 0 12px;
+    }
+
+    .hero-tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: clamp(13px, 1.8vw, 16px);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: var(--cyan-soft);
+      margin-bottom: 16px;
+    }
+
+    .wave-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+
+    .wave-bars span {
+      display: block;
+      width: 3px;
+      background: var(--cyan-soft);
+      border-radius: 99px;
+      animation: pulseWave 1.3s ease-in-out infinite;
+    }
+
+    .wave-bars span:nth-child(1) { height: 7px; animation-delay: 0s; }
+    .wave-bars span:nth-child(2) { height: 15px; animation-delay: 0.18s; }
+    .wave-bars span:nth-child(3) { height: 11px; animation-delay: 0.34s; }
+    .wave-bars span:nth-child(4) { height: 17px; animation-delay: 0.5s; }
+    .wave-bars span:nth-child(5) { height: 8px; animation-delay: 0.68s; }
+
+    @keyframes pulseWave {
+      0%, 100% { transform: scaleY(0.55); opacity: 0.7; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: #E3F5FF;
+      margin: 0 0 24px;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(142, 234, 255, 0.5);
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #F0FBFF;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: var(--navy);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26);
+    }
+
+    .btn-whatsapp {
+      background: #1FA855;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(31, 168, 85, 0.35);
+    }
+
+    .btn-whatsapp:hover {
+      background: #188f47;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(142, 234, 255, 0.42);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Hero Stats Card */
+    .hero-card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(142, 234, 255, 0.26);
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-card-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--cyan-soft);
+      margin-bottom: 16px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-box {
+      background: rgba(11, 30, 59, 0.48);
+      border: 1px solid rgba(142, 234, 255, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: #CBEAFF;
+      margin-top: 4px;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(142, 234, 255, 0.16);
+      font-size: 12.5px;
+      color: #DFF4FF;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #34D399;
+      display: inline-block;
+      margin-right: 6px;
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.25);
+    }
+
+    /* Sections */
+    main {
+      padding: 64px 0 72px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--blue);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    h2.section-title {
+      color: var(--navy);
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      line-height: 1.15;
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 28px;
+      margin-bottom: 64px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel p {
+      color: var(--muted);
+      line-height: 1.75;
+      margin: 0 0 16px;
+      font-size: 15.5px;
+    }
+
+    .lang-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .lang-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: #E9F5FC;
+      color: var(--navy);
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid #C8E4F6;
+    }
+
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .service-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid #DFECF6;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .service-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(8, 123, 196, 0.14), rgba(8, 183, 232, 0.18));
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Projects Header + Filters */
+    .projects-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    .filter-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 18px rgba(23, 52, 95, 0.2);
+    }
+
+    /* Project Cards */
+    .projects-list {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(250px, 0.78fr) 1.22fr;
+      gap: 34px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), border-color 0.25s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #B4D7EF;
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .media-frame {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #10294D;
+      aspect-ratio: 9 / 16;
+      max-width: 300px;
+      width: 100%;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .media-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.45s var(--ease);
+    }
+
+    .media-frame:hover img {
+      transform: scale(1.04);
+    }
+
+    .media-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 30, 59, 0.72) 0%, rgba(11, 30, 59, 0.14) 55%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s ease;
+    }
+
+    .media-frame:hover .media-overlay {
+      background: linear-gradient(to top, rgba(11, 30, 59, 0.8) 0%, rgba(11, 30, 59, 0.3) 55%, rgba(11, 30, 59, 0.12) 100%);
+    }
+
+    .play-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      transition: transform 0.22s var(--ease), background 0.2s ease, color 0.2s ease;
+    }
+
+    .media-frame:hover .play-circle {
+      transform: scale(1.09);
+      background: var(--cyan);
+      color: #fff;
+    }
+
+    .play-hint {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-chip {
+      background: rgba(11, 30, 59, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(142, 234, 255, 0.32);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .project-copy h3 {
+      color: var(--navy);
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 4px 0 8px;
+      line-height: 1.15;
+    }
+
+    .project-cat {
+      color: var(--blue);
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0 0 14px;
+    }
+
+    .project-desc {
+      color: var(--muted);
+      font-size: 15.5px;
+      line-height: 1.72;
+      margin: 0 0 18px;
+      max-width: 560px;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 22px;
+    }
+
+    .project-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #EDF6FC;
+      border: 1px solid #D3E6F4;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+      padding: 11px 20px;
+      font-size: 13.5px;
+    }
+
+    .btn-navy:hover {
+      background: var(--blue);
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: #EDF6FC;
+      color: var(--blue);
+      border: 1px solid #CBE2F3;
+      padding: 11px 18px;
+      font-size: 13.5px;
+    }
+
+    .btn-soft:hover {
+      background: #DFF0FA;
+    }
+
+    /* Footer & Contact */
+    footer.site-footer {
+      background: linear-gradient(155deg, var(--navy-deep) 0%, var(--navy) 65%, #114378 100%);
+      color: #fff;
+      padding: 72px 0 38px;
+    }
+
+    .footer-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 38px;
+    }
+
+    .footer-head h2 {
+      font-size: clamp(30px, 4.5vw, 44px);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      margin: 0 0 10px;
+      line-height: 1.08;
+    }
+
+    .footer-head p {
+      color: #CBEAFF;
+      margin: 0;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 42px;
+    }
+
+    .contact-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(142, 234, 255, 0.22);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: transform 0.22s var(--ease), background 0.22s ease, border-color 0.22s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(142, 234, 255, 0.48);
+    }
+
+    .contact-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #fff;
+    }
+
+    .icon-ig { background: linear-gradient(135deg, #F58529, #DD2A7B 55%, #8134AF); }
+    .icon-mail { background: linear-gradient(135deg, #087BC4, #08B7E8); }
+    .icon-wa { background: linear-gradient(135deg, #1FA855, #25D366); }
+
+    .contact-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #B4E3FF;
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    .contact-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contact-open {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--navy);
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .contact-open:hover {
+      background: var(--cyan-soft);
+      color: var(--navy-deep);
+    }
+
+    .copy-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(142, 234, 255, 0.34);
+      background: rgba(11, 30, 59, 0.45);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .copy-btn:hover {
+      background: rgba(142, 234, 255, 0.25);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(142, 234, 255, 0.16);
+      padding-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      font-size: 13.5px;
+      color: #CBEAFF;
+    }
+
+    .footer-inline-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-inline-links a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(142, 234, 255, 0.55);
+      transition: color 0.2s ease;
+    }
+
+    .footer-inline-links a:hover {
+      color: var(--cyan-soft);
+    }
+
+    /* Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(7, 20, 39, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 780px;
+      background: #0E2342;
+      color: #fff;
+      border: 1px solid rgba(142, 234, 255, 0.28);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 22px;
+      border-bottom: 1px solid rgba(142, 234, 255, 0.14);
+    }
+
+    .modal-title-group span {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--cyan-soft);
+      display: block;
+    }
+
+    .modal-title-group h3 {
+      margin: 2px 0 0;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .modal-video-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #081529;
+      aspect-ratio: 9 / 16;
+      max-height: 520px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .modal-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #081529;
+    }
+
+    .modal-info p {
+      color: #D2ECFF;
+      font-size: 14.5px;
+      line-height: 1.7;
+      margin: 0 0 18px;
+    }
+
+    .modal-info .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-deep);
+      color: #fff;
+      border: 1px solid rgba(142, 234, 255, 0.4);
+      padding: 11px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s var(--ease);
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    
+    /* Language Switcher */
+    .lang-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(142, 234, 255, 0.28);
+      padding: 3px;
+      border-radius: var(--radius-pill);
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: #CBEAFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      transition: all 0.2s ease;
+      line-height: 1;
+    }
+
+    .lang-btn:hover {
+      color: #fff;
+    }
+
+    .lang-btn.active {
+      background: var(--cyan);
+      color: var(--navy-deep);
+      box-shadow: 0 2px 10px rgba(8, 183, 232, 0.35);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-lang-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 8px;
+      margin-top: 4px;
+      border-top: 1px solid rgba(142, 234, 255, 0.14);
+      color: #CBEAFF;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* RTL Support for Arabic */
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html[dir="rtl"] .eyebrow,
+    html[dir="rtl"] .hero-tagline,
+    html[dir="rtl"] .hero-card-label,
+    html[dir="rtl"] .contact-label,
+    html[dir="rtl"] .pill,
+    html[dir="rtl"] h1.hero-title,
+    html[dir="rtl"] h2.section-title,
+    html[dir="rtl"] .project-copy h3,
+    html[dir="rtl"] .footer-head h2,
+    html[dir="rtl"] .footer-head p {
+      letter-spacing: 0 !important;
+    }
+
+    html[dir="rtl"] .live-dot {
+      margin-right: 0;
+      margin-left: 6px;
+    }
+
+    html[dir="rtl"] .brand-row {
+      padding: 8px 8px 8px 16px;
+    }
+
+    html[dir="rtl"] .btn-primary svg {
+      transform: scaleX(-1);
+    }
+
+    html[dir="rtl"] .contact-value[dir="ltr"] {
+      direction: ltr;
+      unicode-bidi: embed;
+      text-align: right;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .intro-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        max-width: 480px;
+      }
+
+      .project-card {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+
+      .media-frame {
+        max-width: 360px;
+      }
+
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-video-wrap {
+        max-height: 340px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: inline-flex;
+      }
+
+      .services-list {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-header {
+        padding: 42px 0 54px;
+      }
+
+      .panel,
+      .project-card {
+        padding: 22px;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .footer-inline-links {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container nav-inner">
+      <a href="#top" class="nav-brand">
+        <img src="vox2ad-logo.jpeg" alt="VOX2AD logo">
+        <span>VOX2AD</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#about" data-i18n="nav_about">About</a>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#projects" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+        <a href="https://wa.me/213555965349?text=Hello%20VOX2AD%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="nav-cta" data-wa-link="general">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.35 11.93-11.94 0-3.19-1.24-6.19-3.48-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.85-9.9 9.85Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          <span data-i18n="nav_whatsapp">WhatsApp</span>
+        </a>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="menu-btn" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#about" data-i18n="nav_about">About</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#projects" data-i18n="nav_projects">Projects</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <a href="https://wa.me/213555965349?text=Hello%20VOX2AD%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" data-wa-link="general" dir="ltr">WhatsApp: +213 555 965 349 ↗</a>
+      <div class="mobile-lang-row">
+        <span data-i18n="lang_label">Language</span>
+        <div class="lang-switcher" role="group" aria-label="Language switcher mobile">
+          <button type="button" class="lang-btn active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang="ar">AR</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-header" id="top">
+    <div class="hero-glow-1"></div>
+    <div class="hero-glow-2"></div>
+
+    <div class="container hero-grid">
+      <div>
+        <div class="brand-row">
+          <img src="vox2ad-logo.jpeg" alt="VOX2AD logo">
+          <div class="brand-meta">
+            <div class="tag-sm">VOICE · MOTION · ADS</div>
+            <div class="sub" data-i18n="hero_sub">Creative audiovisual portfolio</div>
+          </div>
+        </div>
+
+        <h1 class="hero-title">VOX2AD</h1>
+
+        <div class="hero-tagline">
+          <span class="wave-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </span>
+          <span data-i18n="hero_tagline">YOUR VOICE. YOUR VISUAL IMPACT.</span>
+        </div>
+
+        <p class="hero-desc">
+          <span data-i18n="hero_desc">Voice-over, video advertising, motion-led storytelling and AI-assisted content. A selection of audiovisual projects by VOX2AD.</span>
+        </p>
+
+        <div class="pills">
+          <span class="pill" data-i18n="pill_vo">VOICE OVER</span>
+          <span class="pill" data-i18n="pill_ads">VIDEO ADS</span>
+          <span class="pill" data-i18n="pill_motion">MOTION</span>
+          <span class="pill" data-i18n="pill_aivid">AI-ASSISTED VIDEOS</span>
+          <span class="pill" data-i18n="pill_aivis">AI-ASSISTED VISUALS</span>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">
+            <span data-i18n="cta_explore">Explore Projects</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </a>
+          <a href="https://wa.me/213555965349?text=Hello%20VOX2AD%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp" data-wa-link="general">
+            <span data-i18n="cta_start">Start a Project</span>
+          </a>
+          <a href="#contact" class="btn btn-outline-light" data-i18n="cta_contact">Contact Links</a>
+        </div>
+      </div>
+
+      <aside class="hero-card" aria-label="Portfolio overview">
+        <div class="hero-card-label" data-i18n="snap_label">STUDIO SNAPSHOT</div>
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-num">04</div>
+            <div class="stat-lbl" data-i18n="stat_projects">Selected Projects</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">03</div>
+            <div class="stat-lbl" data-i18n="stat_langs">Voice Languages</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">05</div>
+            <div class="stat-lbl" data-i18n="stat_services">Creative Services</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">AI+</div>
+            <div class="stat-lbl" data-i18n="stat_workflow">Hybrid Workflow</div>
+          </div>
+        </div>
+        <div class="hero-card-footer">
+          <span><span class="live-dot"></span><span data-i18n="snap_avail">Available for new collaborations</span></span>
+          <a href="https://www.instagram.com/vox2ad/" target="_blank" rel="noopener noreferrer" style="color:#8EEAFF;font-weight:700;">@vox2ad ↗</a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <!-- About & Services -->
+      <section class="intro-grid" aria-label="About and Services">
+        <div class="panel" id="about">
+          <span class="eyebrow" data-i18n="about_eyebrow">ABOUT</span>
+          <h2 class="section-title" data-i18n="about_title">Sound meets visual storytelling.</h2>
+          <p>
+            <span data-i18n="about_p1">VOX2AD brings voice and visuals together to shape engaging promotional content for digital platforms and brands.</span>
+          </p>
+          <p style="margin-bottom:8px;">
+            <span data-i18n="about_p2">From commercial voice-over scripts to polished ad edits and AI-assisted visual storytelling, every piece is built to grab attention and leave a memorable brand impression.</span>
+          </p>
+          <div class="lang-row">
+            <span class="lang-badge" data-i18n="badge_ar">Arabic / Algerian Darija</span>
+            <span class="lang-badge" data-i18n="badge_fr">French</span>
+            <span class="lang-badge" data-i18n="badge_en">English</span>
+          </div>
+        </div>
+
+        <div class="panel" id="services">
+          <span class="eyebrow" data-i18n="services_eyebrow">SERVICES</span>
+          <h2 class="section-title" data-i18n="services_title">What we create</h2>
+          <div class="services-list">
+            <div class="service-item">
+              <div class="service-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              </div>
+              <span data-i18n="srv_1">Commercial voice-over</span>
+            </div>
+            <div class="service-item">
+              <div class="service-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="15" x="2" y="7" rx="2" ry="2"/><polyline points="17 2 12 7 7 2"/></svg>
+              </div>
+              <span data-i18n="srv_2">Advertising video editing</span>
+            </div>
+            <div class="service-item">
+              <div class="service-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+              </div>
+              <span data-i18n="srv_3">Motion Ads</span>
+            </div>
+            <div class="service-item">
+              <div class="service-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </div>
+              <span data-i18n="srv_4">AI-assisted video ads</span>
+            </div>
+            <div class="service-item" style="grid-column: 1 / -1;">
+              <div class="service-icon">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              </div>
+              <span data-i18n="srv_5">AI-generated visual concepts</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" aria-label="Selected Projects">
+        <div class="projects-head">
+          <div>
+            <span class="eyebrow" data-i18n="pf_eyebrow">PORTFOLIO</span>
+            <h2 class="section-title" style="margin-bottom:4px;" data-i18n="pf_title">Selected Projects</h2>
+            <p style="margin:0;color:var(--muted);font-size:15px;" data-i18n="pf_sub">Watch the original project videos or download them directly.</p>
+          </div>
+
+          <div class="filter-bar" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true" data-i18n="flt_all">All (4)</button>
+            <button type="button" class="filter-btn" data-filter="service" role="tab" aria-selected="false" data-i18n="flt_service">Service Ads</button>
+            <button type="button" class="filter-btn" data-filter="beauty" role="tab" aria-selected="false" data-i18n="flt_beauty">Beauty &amp; Product</button>
+            <button type="button" class="filter-btn" data-filter="ai" role="tab" aria-selected="false" data-i18n="flt_ai">AI-Assisted</button>
+          </div>
+        </div>
+
+        <div class="projects-list" id="projectsList">
+          <!-- Project 01 -->
+          <article class="project-card" data-category="service">
+            <div class="media-frame" data-project-id="01" role="button" tabindex="0" aria-label="Preview TRADRDV video">
+              <img src="media/project-01-preview.jpg" alt="TRADRDV project preview">
+              <div class="media-overlay">
+                <div class="play-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+                <div class="play-hint">
+                  <span class="badge-chip">01 · MP4</span>
+                  <span class="badge-chip" data-i18n="click_preview">Click to preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <span class="eyebrow" data-i18n="p1_eye">01 / SELECTED PROJECT</span>
+              <h3>TRADRDV</h3>
+              <p class="project-cat" data-i18n="p1_cat">Digital service advertising</p>
+              <p class="project-desc" data-i18n="card_desc">Watch the original project video directly in this portfolio.</p>
+              <div class="project-tags">
+                <span class="project-tag">Voice Over</span>
+                <span class="project-tag">Digital Service</span>
+                <span class="project-tag">Video Ad</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-navy open-modal-btn" data-project-id="01">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <span data-i18n="watch_video">Watch Video</span>
+                </button>
+                <a href="media/01_TradRdv.mp4" download class="btn btn-soft"><span data-i18n="dl_video">Download video ↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 02 -->
+          <article class="project-card" data-category="beauty">
+            <div class="media-frame" data-project-id="02" role="button" tabindex="0" aria-label="Preview TOUCHÉ — CICA REPAIR B5+ video">
+              <img src="media/project-02-preview.jpg" alt="TOUCHÉ — CICA REPAIR B5+ project preview">
+              <div class="media-overlay">
+                <div class="play-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+                <div class="play-hint">
+                  <span class="badge-chip">02 · MP4</span>
+                  <span class="badge-chip" data-i18n="click_preview">Click to preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <span class="eyebrow" data-i18n="p2_eye">02 / SELECTED PROJECT</span>
+              <h3>TOUCHÉ — CICA REPAIR B5+</h3>
+              <p class="project-cat" data-i18n="p2_cat">Skincare product advertising</p>
+              <p class="project-desc" data-i18n="card_desc">Watch the original project video directly in this portfolio.</p>
+              <div class="project-tags">
+                <span class="project-tag">Skincare</span>
+                <span class="project-tag">Product Ad</span>
+                <span class="project-tag">Commercial</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-navy open-modal-btn" data-project-id="02">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <span data-i18n="watch_video">Watch Video</span>
+                </button>
+                <a href="media/02_Touche_Cica_Repair.mp4" download class="btn btn-soft"><span data-i18n="dl_video">Download video ↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 03 -->
+          <article class="project-card" data-category="beauty">
+            <div class="media-frame" data-project-id="03" role="button" tabindex="0" aria-label="Preview PERFUME PRODUCT VISUAL video">
+              <img src="media/project-03-preview.jpg" alt="PERFUME PRODUCT VISUAL project preview">
+              <div class="media-overlay">
+                <div class="play-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+                <div class="play-hint">
+                  <span class="badge-chip">03 · MP4</span>
+                  <span class="badge-chip" data-i18n="click_preview">Click to preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <span class="eyebrow" data-i18n="p3_eye">03 / SELECTED PROJECT</span>
+              <h3>PERFUME PRODUCT VISUAL</h3>
+              <p class="project-cat" data-i18n="p3_cat">Beauty / product advertising</p>
+              <p class="project-desc" data-i18n="card_desc">Watch the original project video directly in this portfolio.</p>
+              <div class="project-tags">
+                <span class="project-tag">Beauty</span>
+                <span class="project-tag">Product Visual</span>
+                <span class="project-tag">Motion</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-navy open-modal-btn" data-project-id="03">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <span data-i18n="watch_video">Watch Video</span>
+                </button>
+                <a href="media/03_Perfume_Product_Ad.mp4" download class="btn btn-soft"><span data-i18n="dl_video">Download video ↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 04 -->
+          <article class="project-card" data-category="ai">
+            <div class="media-frame" data-project-id="04" role="button" tabindex="0" aria-label="Preview PERFUME COLLECTION video">
+              <img src="media/project-04-preview.jpg" alt="PERFUME COLLECTION project preview">
+              <div class="media-overlay">
+                <div class="play-circle" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" style="margin-left:3px;"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                </div>
+                <div class="play-hint">
+                  <span class="badge-chip">04 · MP4</span>
+                  <span class="badge-chip" data-i18n="click_preview">Click to preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-copy">
+              <span class="eyebrow" data-i18n="p4_eye">04 / SELECTED PROJECT</span>
+              <h3>PERFUME COLLECTION</h3>
+              <p class="project-cat" data-i18n="p4_cat">AI-assisted advertising / storytelling</p>
+              <p class="project-desc" data-i18n="card_desc">Watch the original project video directly in this portfolio.</p>
+              <div class="project-tags">
+                <span class="project-tag">AI-Assisted</span>
+                <span class="project-tag">Algerian Darija</span>
+                <span class="project-tag">Storytelling</span>
+              </div>
+              <div class="project-actions">
+                <button type="button" class="btn btn-navy open-modal-btn" data-project-id="04">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                  <span data-i18n="watch_video">Watch Video</span>
+                </button>
+                <a href="media/04_Perfume_Collection_AI_Darija.mp4" download class="btn btn-soft"><span data-i18n="dl_video">Download video ↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Contact & Footer -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="footer-head">
+        <span class="eyebrow" style="color:var(--cyan-soft);" data-i18n="contact_eyebrow">CONTACT</span>
+        <h2 data-i18n="contact_title">LET’S CREATE SOMETHING.</h2>
+        <p>VOX2AD · VOICE · MOTION · ADS</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Instagram -->
+        <div class="contact-card">
+          <div class="contact-top">
+            <div class="contact-icon icon-ig" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">Instagram</div>
+              <div class="contact-value" dir="ltr">@vox2ad</div>
+            </div>
+          </div>
+          <div class="contact-card-actions">
+            <a href="https://www.instagram.com/vox2ad/" target="_blank" rel="noopener noreferrer" class="contact-open">
+              <span data-i18n="btn_open_ig">Open Instagram ↗</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="@vox2ad" title="Copy Instagram handle" aria-label="Copy Instagram handle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="contact-card">
+          <div class="contact-top">
+            <div class="contact-icon icon-mail" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label" data-i18n="lbl_email">Email</div>
+              <div class="contact-value" dir="ltr">douaamerieme2@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-card-actions">
+            <a href="mailto:douaamerieme2@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20VOX2AD" class="contact-open">
+              <span data-i18n="btn_send_mail">Send Email ↗</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="douaamerieme2@gmail.com" title="Copy Email address" aria-label="Copy Email address">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- WhatsApp -->
+        <div class="contact-card">
+          <div class="contact-top">
+            <div class="contact-icon icon-wa" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .12 5.35.12 11.94c0 2.1.55 4.16 1.6 5.97L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.58 0 11.93-5.35 11.93-11.94 0-3.19-1.24-6.19-3.48-8.42ZM12.07 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.71.97.99-3.62-.24-.37a9.86 9.86 0 0 1-1.52-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.83 9.83 0 0 1 2.9 7c0 5.45-4.44 9.85-9.9 9.85Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <div class="contact-value" dir="ltr">+213 555 965 349</div>
+            </div>
+          </div>
+          <div class="contact-card-actions">
+            <a href="https://wa.me/213555965349?text=Hello%20VOX2AD%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener noreferrer" class="contact-open">
+              <span data-i18n="btn_chat_wa">Chat on WhatsApp ↗</span>
+            </a>
+            <button type="button" class="copy-btn" data-copy="+213555965349" title="Copy WhatsApp number" aria-label="Copy WhatsApp number">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Direct Clickable Inline Footer Links -->
+      <div class="footer-bottom">
+        <span>© <span id="yearNow">2026</span> <span data-i18n="footer_rights">VOX2AD. All rights reserved.</span></span>
+        <div class="footer-inline-links">
+          <span>Instagram: <a href="https://www.instagram.com/vox2ad/" target="_blank" rel="noopener noreferrer">@vox2ad</a></span>
+          <span>|</span>
+          <span>Email: <a href="mailto:douaamerieme2@gmail.com">douaamerieme2@gmail.com</a></span>
+          <span>|</span>
+          <span>WhatsApp: <a href="https://wa.me/213555965349" target="_blank" rel="noopener noreferrer">+213 555965349</a></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-backdrop" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span id="modalEyebrow">01 / SELECTED PROJECT</span>
+          <h3 id="modalTitle">TRADRDV</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">×</button>
+      </div>
+      <div class="modal-body">
+        <div>
+          <div class="modal-video-wrap">
+            <video id="modalVideo" controls playsinline preload="metadata"></video>
+          </div>
+        </div>
+        <div class="modal-info">
+          <p id="modalCategory" style="color:var(--cyan-soft);font-weight:700;margin-bottom:8px;"></p>
+          <p id="modalDesc"></p>
+          <div class="modal-actions">
+            <a id="modalDownload" href="media/01_TradRdv.mp4" download class="btn btn-primary"><span data-i18n="modal_dl">Download original MP4 ↗</span></a>
+            <a id="modalWhatsapp" href="https://wa.me/213555965349" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp"><span data-i18n="modal_req">Request a similar project</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">Copied!</div>
+
+  <script>
+    (function () {
+      const projects = {
+        '01': {
+          eyebrow: '01 / SELECTED PROJECT',
+          title: 'TRADRDV',
+          category: 'Digital service advertising',
+          desc: 'Watch the original project video directly in this portfolio. Produced with clear commercial voice-over and engaging pacing for digital platforms.',
+          video: 'media/01_TradRdv.mp4',
+          downloadName: '01_TradRdv.mp4',
+          poster: 'media/project-01-preview.jpg'
+        },
+        '02': {
+          eyebrow: '02 / SELECTED PROJECT',
+          title: 'TOUCHÉ — CICA REPAIR B5+',
+          category: 'Skincare product advertising',
+          desc: 'Watch the original project video directly in this portfolio. Tailored beauty product storytelling combining clean visuals and persuasive narration.',
+          video: 'media/02_Touche_Cica_Repair.mp4',
+          downloadName: '02_Touche_Cica_Repair.mp4',
+          poster: 'media/project-02-preview.jpg'
+        },
+        '03': {
+          eyebrow: '03 / SELECTED PROJECT',
+          title: 'PERFUME PRODUCT VISUAL',
+          category: 'Beauty / product advertising',
+          desc: 'Watch the original project video directly in this portfolio. Atmospheric beauty visual designed to highlight luxury product identity.',
+          video: 'media/03_Perfume_Product_Ad.mp4',
+          downloadName: '03_Perfume_Product_Ad.mp4',
+          poster: 'media/project-03-preview.jpg'
+        },
+        '04': {
+          eyebrow: '04 / SELECTED PROJECT',
+          title: 'PERFUME COLLECTION',
+          category: 'AI-assisted advertising / storytelling',
+          desc: 'Watch the original project video directly in this portfolio. AI-assisted visual concept paired with expressive Algerian Darija storytelling.',
+          video: 'media/04_Perfume_Collection_AI_Darija.mp4',
+          downloadName: '04_Perfume_Collection_AI_Darija.mp4',
+          poster: 'media/project-04-preview.jpg'
+        }
+      };
+
+      // Dynamic year
+      const yearEl = document.getElementById('yearNow');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      // Mobile menu
+      const menuBtn = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          menuBtn.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileMenu.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Project filter tabs
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+          filterButtons.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          projectCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // Modal logic
+      const modal = document.getElementById('videoModal');
+      const modalVideo = document.getElementById('modalVideo');
+      const modalEyebrow = document.getElementById('modalEyebrow');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalCategory = document.getElementById('modalCategory');
+      const modalDesc = document.getElementById('modalDesc');
+      const modalDownload = document.getElementById('modalDownload');
+      const modalWhatsapp = document.getElementById('modalWhatsapp');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openProjectModal(id) {
+        const item = projects[id];
+        if (!item || !modal) return;
+        activeProjectId = id;
+        const dict = translations[currentLang] || translations.en;
+        const keyNum = String(Number(id));
+        modalEyebrow.textContent = dict['p' + keyNum + '_eye'] || item.eyebrow;
+        modalTitle.textContent = item.title;
+        modalCategory.textContent = dict['p' + keyNum + '_cat'] || item.category;
+        modalDesc.textContent = dict['p' + keyNum + '_desc'] || item.desc;
+        modalDownload.setAttribute('href', item.video);
+        modalDownload.setAttribute('download', item.downloadName || (item.title + '.mp4'));
+
+        const msg = encodeURIComponent(dict.wa_project.replace('{title}', item.title));
+        modalWhatsapp.setAttribute('href', 'https://wa.me/213555965349?text=' + msg);
+
+        modalVideo.pause();
+        modalVideo.setAttribute('poster', item.poster);
+        modalVideo.src = item.video;
+        modalVideo.load();
+
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeProjectModal() {
+        if (!modal) return;
+        modalVideo.pause();
+        modalVideo.currentTime = 0;
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      document.querySelectorAll('.open-modal-btn, .media-frame').forEach(function (el) {
+        el.addEventListener('click', function () {
+          openProjectModal(el.getAttribute('data-project-id'));
+        });
+        if (el.classList.contains('media-frame')) {
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openProjectModal(el.getAttribute('data-project-id'));
+            }
+          });
+        }
+      });
+
+      if (closeModalBtn) closeModalBtn.addEventListener('click', closeProjectModal);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closeProjectModal();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal && modal.classList.contains('open')) {
+          closeProjectModal();
+        }
+      });
+
+      // Toast & Copy to clipboard
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast((translations[currentLang] ? translations[currentLang].copied_prefix : 'Copied: ') + text);
+          }).catch(function () {
+            fallbackCopy(text);
+          });
+        } else {
+          fallbackCopy(text);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast((translations[currentLang] ? translations[currentLang].copied_prefix : 'Copied: ') + text);
+        } catch (err) {
+          showToast('Could not copy automatically.');
+        }
+        document.body.removeChild(temp);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const value = btn.getAttribute('data-copy');
+          if (value) copyText(value);
+        });
+      });
+
+      // Multi-language support (EN / FR / AR)
+      const translations = {
+        en: {
+          dir: 'ltr',
+          nav_about: 'About',
+          nav_services: 'Services',
+          nav_projects: 'Projects',
+          nav_contact: 'Contact',
+          nav_whatsapp: 'WhatsApp',
+          lang_label: 'Language',
+          hero_sub: 'Creative audiovisual portfolio',
+          hero_tagline: 'YOUR VOICE. YOUR VISUAL IMPACT.',
+          hero_desc: 'Voice-over, video advertising, motion-led storytelling and AI-assisted content. A selection of audiovisual projects by VOX2AD.',
+          pill_vo: 'VOICE OVER',
+          pill_ads: 'VIDEO ADS',
+          pill_motion: 'MOTION',
+          pill_aivid: 'AI-ASSISTED VIDEOS',
+          pill_aivis: 'AI-ASSISTED VISUALS',
+          cta_explore: 'Explore Projects',
+          cta_start: 'Start a Project',
+          cta_contact: 'Contact Links',
+          snap_label: 'STUDIO SNAPSHOT',
+          stat_projects: 'Selected Projects',
+          stat_langs: 'Voice Languages',
+          stat_services: 'Creative Services',
+          stat_workflow: 'Hybrid Workflow',
+          snap_avail: 'Available for new collaborations',
+          about_eyebrow: 'ABOUT',
+          about_title: 'Sound meets visual storytelling.',
+          about_p1: 'VOX2AD brings voice and visuals together to shape engaging promotional content for digital platforms and brands.',
+          about_p2: 'From commercial voice-over scripts to polished ad edits and AI-assisted visual storytelling, every piece is built to grab attention and leave a memorable brand impression.',
+          badge_ar: 'Arabic / Algerian Darija',
+          badge_fr: 'French',
+          badge_en: 'English',
+          services_eyebrow: 'SERVICES',
+          services_title: 'What we create',
+          srv_1: 'Commercial voice-over',
+          srv_2: 'Advertising video editing',
+          srv_3: 'Motion Ads',
+          srv_4: 'AI-assisted video ads',
+          srv_5: 'AI-generated visual concepts',
+          pf_eyebrow: 'PORTFOLIO',
+          pf_title: 'Selected Projects',
+          pf_sub: 'Watch the original project videos or download them directly.',
+          flt_all: 'All (4)',
+          flt_service: 'Service Ads',
+          flt_beauty: 'Beauty & Product',
+          flt_ai: 'AI-Assisted',
+          click_preview: 'Click to preview',
+          watch_video: 'Watch Video',
+          dl_video: 'Download video ↗',
+          card_desc: 'Watch the original project video directly in this portfolio.',
+          p1_eye: '01 / SELECTED PROJECT',
+          p1_cat: 'Digital service advertising',
+          p1_desc: 'Watch the original project video directly in this portfolio. Produced with clear commercial voice-over and engaging pacing for digital platforms.',
+          p2_eye: '02 / SELECTED PROJECT',
+          p2_cat: 'Skincare product advertising',
+          p2_desc: 'Watch the original project video directly in this portfolio. Tailored beauty product storytelling combining clean visuals and persuasive narration.',
+          p3_eye: '03 / SELECTED PROJECT',
+          p3_cat: 'Beauty / product advertising',
+          p3_desc: 'Watch the original project video directly in this portfolio. Atmospheric beauty visual designed to highlight luxury product identity.',
+          p4_eye: '04 / SELECTED PROJECT',
+          p4_cat: 'AI-assisted advertising / storytelling',
+          p4_desc: 'Watch the original project video directly in this portfolio. AI-assisted visual concept paired with expressive Algerian Darija storytelling.',
+          contact_eyebrow: 'CONTACT',
+          contact_title: 'LET’S CREATE SOMETHING.',
+          lbl_email: 'Email',
+          btn_open_ig: 'Open Instagram ↗',
+          btn_send_mail: 'Send Email ↗',
+          btn_chat_wa: 'Chat on WhatsApp ↗',
+          footer_rights: 'VOX2AD. All rights reserved.',
+          modal_dl: 'Download original MP4 ↗',
+          modal_req: 'Request a similar project',
+          copied_prefix: 'Copied: ',
+          wa_general: "Hello VOX2AD, I'd like to discuss a project.",
+          wa_project: 'Hello VOX2AD, I saw your project "{title}" and would like to discuss something similar.'
+        },
+        fr: {
+          dir: 'ltr',
+          nav_about: 'À propos',
+          nav_services: 'Services',
+          nav_projects: 'Projets',
+          nav_contact: 'Contact',
+          nav_whatsapp: 'WhatsApp',
+          lang_label: 'Langue',
+          hero_sub: 'Portfolio audiovisuel créatif',
+          hero_tagline: 'VOTRE VOIX. VOTRE IMPACT VISUEL.',
+          hero_desc: 'Voix off, publicité vidéo, storytelling en motion et contenu assisté par IA. Une sélection de projets audiovisuels par VOX2AD.',
+          pill_vo: 'VOIX OFF',
+          pill_ads: 'PUBS VIDÉO',
+          pill_motion: 'MOTION',
+          pill_aivid: 'VIDÉOS IA',
+          pill_aivis: 'VISUELS IA',
+          cta_explore: 'Voir les projets',
+          cta_start: 'Lancer un projet',
+          cta_contact: 'Contacts',
+          snap_label: 'APERÇU DU STUDIO',
+          stat_projects: 'Projets sélectionnés',
+          stat_langs: 'Langues vocales',
+          stat_services: 'Services créatifs',
+          stat_workflow: 'Flux hybride',
+          snap_avail: 'Disponible pour collaborations',
+          about_eyebrow: 'À PROPOS',
+          about_title: 'Le son rencontre l’image.',
+          about_p1: 'VOX2AD unit voix et visuels pour créer du contenu promotionnel captivant destiné aux marques et plateformes digitales.',
+          about_p2: 'Des scripts voix off publicitaires au montage vidéo soigné et aux visuels assistés par IA, chaque projet capte l’attention et marque les esprits.',
+          badge_ar: 'Arabe / Darja algérienne',
+          badge_fr: 'Français',
+          badge_en: 'Anglais',
+          services_eyebrow: 'SERVICES',
+          services_title: 'Ce que nous créons',
+          srv_1: 'Voix off commerciale',
+          srv_2: 'Montage vidéo publicitaire',
+          srv_3: 'Motion Ads',
+          srv_4: 'Pubs vidéo assistées par IA',
+          srv_5: 'Concepts visuels générés par IA',
+          pf_eyebrow: 'PORTFOLIO',
+          pf_title: 'Projets sélectionnés',
+          pf_sub: 'Regardez les vidéos originales ou téléchargez-les directement.',
+          flt_all: 'Tous (4)',
+          flt_service: 'Services & Pubs',
+          flt_beauty: 'Beauté & Produit',
+          flt_ai: 'Assisté par IA',
+          click_preview: 'Cliquer pour voir',
+          watch_video: 'Voir la vidéo',
+          dl_video: 'Télécharger ↗',
+          card_desc: 'Regardez la vidéo originale du projet directement dans ce portfolio.',
+          p1_eye: '01 / PROJET SÉLECTIONNÉ',
+          p1_cat: 'Publicité de service digital',
+          p1_desc: 'Regardez la vidéo originale du projet. Réalisée avec une voix off commerciale claire et un rythme dynamique pour les plateformes digitales.',
+          p2_eye: '02 / PROJET SÉLECTIONNÉ',
+          p2_cat: 'Publicité soin de la peau',
+          p2_desc: 'Regardez la vidéo originale du projet. Storytelling beauté sur mesure mêlant visuels nets et narration persuasive.',
+          p3_eye: '03 / PROJET SÉLECTIONNÉ',
+          p3_cat: 'Publicité beauté / produit',
+          p3_desc: 'Regardez la vidéo originale du projet. Visuel beauté atmosphérique conçu pour sublimer l’identité d’un produit de luxe.',
+          p4_eye: '04 / PROJET SÉLECTIONNÉ',
+          p4_cat: 'Publicité / storytelling IA',
+          p4_desc: 'Regardez la vidéo originale du projet. Concept visuel assisté par IA associé à un storytelling expressif en darja algérienne.',
+          contact_eyebrow: 'CONTACT',
+          contact_title: 'CRÉONS QUELQUE CHOSE.',
+          lbl_email: 'E-mail',
+          btn_open_ig: 'Ouvrir Instagram ↗',
+          btn_send_mail: 'Envoyer un e-mail ↗',
+          btn_chat_wa: 'Écrire sur WhatsApp ↗',
+          footer_rights: 'VOX2AD. Tous droits réservés.',
+          modal_dl: 'Télécharger le MP4 original ↗',
+          modal_req: 'Demander un projet similaire',
+          copied_prefix: 'Copié : ',
+          wa_general: 'Bonjour VOX2AD, je souhaite discuter d’un projet.',
+          wa_project: 'Bonjour VOX2AD, j’ai vu votre projet "{title}" et j’aimerais discuter d’un projet similaire.'
+        },
+        ar: {
+          dir: 'rtl',
+          nav_about: 'من نحن',
+          nav_services: 'خدماتنا',
+          nav_projects: 'أعمالنا',
+          nav_contact: 'تواصل معنا',
+          nav_whatsapp: 'واتساب',
+          lang_label: 'اللغة',
+          hero_sub: 'معرض أعمال سمعية وبصرية إبداعية',
+          hero_tagline: 'صوتك. تأثيرك البصري.',
+          hero_desc: 'تعليق صوتي، إعلانات فيديو، سرد بصري بالموشن ومحتوى مدعوم بالذكاء الاصطناعي. مختارات من أعمال VOX2AD.',
+          pill_vo: 'تعليق صوتي',
+          pill_ads: 'إعلانات فيديو',
+          pill_motion: 'موشن',
+          pill_aivid: 'فيديوهات بالذكاء الاصطناعي',
+          pill_aivis: 'مرئيات بالذكاء الاصطناعي',
+          cta_explore: 'استكشف الأعمال',
+          cta_start: 'ابدأ مشروعك',
+          cta_contact: 'روابط التواصل',
+          snap_label: 'لمحة سريعة',
+          stat_projects: 'أعمال مختارة',
+          stat_langs: 'لغات التعليق',
+          stat_services: 'خدمات إبداعية',
+          stat_workflow: 'أسلوب هجين',
+          snap_avail: 'متاح لتعاونات ومشاريع جديدة',
+          about_eyebrow: 'من نحن',
+          about_title: 'حيث يلتقي الصوت بالسرد البصري.',
+          about_p1: 'تجمع VOX2AD بين الصوت والصورة لصناعة محتوى ترويجي جذاب للعلامات التجارية والمنصات الرقمية.',
+          about_p2: 'من نصوص التعليق الصوتي الإعلانية إلى المونتاج الاحترافي والقصص البصرية المدعومة بالذكاء الاصطناعي، كل عمل مصمم لجذب الانتباه وترك أثر لا يُنسى.',
+          badge_ar: 'العربية / الدارجة الجزائرية',
+          badge_fr: 'الفرنسية',
+          badge_en: 'الإنجليزية',
+          services_eyebrow: 'خدماتنا',
+          services_title: 'ماذا نقدم',
+          srv_1: 'تعليق صوتي تجاري',
+          srv_2: 'مونتاج فيديو إعلاني',
+          srv_3: 'إعلانات موشن',
+          srv_4: 'إعلانات فيديو بالذكاء الاصطناعي',
+          srv_5: 'أفكار بصرية بالذكاء الاصطناعي',
+          pf_eyebrow: 'المعرض',
+          pf_title: 'الأعمال المختارة',
+          pf_sub: 'شاهد فيديوهات المشاريع الأصلية أو حملها مباشرة.',
+          flt_all: 'الكل (4)',
+          flt_service: 'إعلانات خدمات',
+          flt_beauty: 'تجميل ومنتجات',
+          flt_ai: 'بالذكاء الاصطناعي',
+          click_preview: 'اضغط للمعاينة',
+          watch_video: 'مشاهدة الفيديو',
+          dl_video: 'تحميل الفيديو ↗',
+          card_desc: 'شاهد فيديو المشروع الأصلي مباشرة داخل هذا المعرض.',
+          p1_eye: '01 / مشروع مختار',
+          p1_cat: 'إعلان خدمة رقمية',
+          p1_desc: 'شاهد فيديو المشروع الأصلي مباشرة. أُنجز بتعليق صوتي تجاري واضح وإيقاع جذاب مخصص للمنصات الرقمية.',
+          p2_eye: '02 / مشروع مختار',
+          p2_cat: 'إعلان منتج عناية بالبشرة',
+          p2_desc: 'شاهد فيديو المشروع الأصلي مباشرة. قصة بصرية مخصصة لعالم التجميل تجمع بين نقاء الصورة وأسلوب الإلقاء المقنع.',
+          p3_eye: '03 / مشروع مختار',
+          p3_cat: 'إعلان تجميل / منتج',
+          p3_desc: 'شاهد فيديو المشروع الأصلي مباشرة. إعلان بصري فاخر مصمم لإبراز هوية المنتج وأناقته.',
+          p4_eye: '04 / مشروع مختار',
+          p4_cat: 'إعلان / سرد بالذكاء الاصطناعي',
+          p4_desc: 'شاهد فيديو المشروع الأصلي مباشرة. مفهوم بصري مدعوم بالذكاء الاصطناعي مع سرد مشوق بالدارجة الجزائرية.',
+          contact_eyebrow: 'تواصل معنا',
+          contact_title: 'لنصنع عملاً مميزاً معاً.',
+          lbl_email: 'البريد الإلكتروني',
+          btn_open_ig: 'فتح إنستغرام ↗',
+          btn_send_mail: 'إرسال إيميل ↗',
+          btn_chat_wa: 'مراسلة عبر واتساب ↗',
+          footer_rights: 'VOX2AD. جميع الحقوق محفوظة.',
+          modal_dl: 'تحميل ملف MP4 الأصلي ↗',
+          modal_req: 'اطلب مشروعاً مشابهاً',
+          copied_prefix: 'تم النسخ: ',
+          wa_general: 'مرحباً VOX2AD، أود الاستفسار عن مشروع.',
+          wa_project: 'مرحباً VOX2AD، شاهدت مشروع "{title}" وأود مناقشة عمل مشابه.'
+        }
+      };
+
+      let currentLang = 'en';
+      let activeProjectId = null;
+
+      function applyLanguage(lang) {
+        if (!translations[lang]) lang = 'en';
+        currentLang = lang;
+        const dict = translations[lang];
+
+        document.documentElement.lang = lang;
+        document.documentElement.dir = dict.dir;
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('.lang-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        // Update general WhatsApp links with translated greeting
+        const encodedGeneral = encodeURIComponent(dict.wa_general);
+        document.querySelectorAll('[data-wa-link="general"]').forEach(function (a) {
+          a.setAttribute('href', 'https://wa.me/213555965349?text=' + encodedGeneral);
+        });
+
+        // Update modal strings if open
+        if (activeProjectId && projects[activeProjectId]) {
+          const keyNum = String(Number(activeProjectId));
+          modalEyebrow.textContent = dict['p' + keyNum + '_eye'];
+          modalCategory.textContent = dict['p' + keyNum + '_cat'];
+          modalDesc.textContent = dict['p' + keyNum + '_desc'];
+          const msg = encodeURIComponent(dict.wa_project.replace('{title}', projects[activeProjectId].title));
+          modalWhatsapp.setAttribute('href', 'https://wa.me/213555965349?text=' + msg);
+        }
+
+        try { localStorage.setItem('vox2ad_lang', lang); } catch (e) {}
+      }
+
+      // Hook language switcher buttons
+      document.querySelectorAll('.lang-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLanguage(btn.getAttribute('data-lang'));
+        });
+      });
+
+      // Restore saved preference safely
+      try {
+        const saved = localStorage.getItem('vox2ad_lang');
+        if (saved && translations[saved]) applyLanguage(saved);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
